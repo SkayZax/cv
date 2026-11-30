@@ -1,0 +1,98 @@
+/* Une seule feuille de style, polices système (0 octet de police téléchargé). */
+:root {
+  --fond: #fbfaf7;
+  --texte: #1f2328;
+  --doux: #5b6168;
+  --trait: #e3e0d8;
+  --accent: #2f6b4f;
+  color-scheme: light dark;
+}
+
+/* Thème sombre : suit la préférence système, moins énergivore sur écrans OLED. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #16171a;
+    --texte: #e6e6e3;
+    --doux: #a2a6ab;
+    --trait: #2c2e33;
+    --accent: #7cc4a0;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 3rem 1rem 2rem;
+}
+
+h1 { font-size: 2.1rem; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+h2 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  border-bottom: 1px solid var(--trait);
+  padding-bottom: 0.35rem;
+  margin: 2.4rem 0 1rem;
+}
+h3 { font-size: 1rem; margin: 0; }
+h3 span { font-weight: 400; color: var(--doux); }
+
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.titre { margin: 0.3rem 0 0.8rem; color: var(--doux); font-size: 1.1rem; }
+.accroche { margin: 1rem 0 0; }
+.infos { margin: 0.4rem 0 0; color: var(--doux); font-size: 0.88rem; }
+
+.contact {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.2rem;
+  font-size: 0.92rem;
+}
+
+.item { margin-bottom: 1.3rem; }
+.item p, .item ul { margin: 0.35rem 0 0; }
+.item ul { padding-left: 1.1rem; }
+.item-tete { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; align-items: baseline; }
+.meta { margin: 0; color: var(--doux); font-size: 0.88rem; white-space: nowrap; }
+
+dl { margin: 0; }
+dl div { margin-bottom: 0.5rem; }
+dt { font-weight: 600; }
+dd { margin: 0; color: var(--doux); }
+
+.colonnes { display: grid; gap: 0 2.5rem; }
+@media (min-width: 640px) { .colonnes { grid-template-columns: 1fr 1fr; } }
+
+footer {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--trait);
+  font-size: 0.8rem;
+  color: var(--doux);
+}
+
+/* Impression : le CV papier sort directement du navigateur, sur une page, sans encre inutile. */
+@media print {
+  :root { --fond: #fff; --texte: #000; --doux: #333; --accent: #000; --trait: #bbb; }
+  body { font-size: 10.5pt; }
+  main { max-width: none; padding: 0; }
+  h2 { margin-top: 1.2rem; }
+  footer { display: none; }
+  a { text-decoration: none; }
+  .item { break-inside: avoid; }
+}
