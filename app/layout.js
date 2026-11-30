@@ -16,7 +16,7 @@ const favicon =
   );
 
 export const metadata = {
-  title: `${cv.nom} — CV`,
+  title: `CV de ${cv.nom}`,
   description: resume(`${cv.titre}. ${cv.accroche}`),
   icons: { icon: favicon },
 };

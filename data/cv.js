@@ -3,12 +3,12 @@
 
 export const cv = {
   nom: "Mathis Poirier",
-  titre: "Développeur web — étudiant en BUT Informatique",
+  titre: "Développeur web, étudiant en BUT Informatique",
   accroche:
     "Étudiant en informatique, passionné par le développement web, je suis motivé à mettre mes compétences en pratique dans le cadre d'une alternance ou d'un stage.",
   contact: {
     email: "mathis140500@gmail.com",
-    telephone: "", // ex. "06 00 00 00 00" — laissé vide pour ne pas l'exposer publiquement
+    telephone: "", // ex. "06 00 00 00 00", laissé vide pour ne pas l'exposer publiquement
     ville: "Sallaumines (62)",
     site: "https://skayzax.fr",
     github: "https://github.com/SkayZax",
@@ -21,7 +21,7 @@ export const cv = {
       poste: "Développeur back-end",
       structure: "Association Naturaliste de la Gohelle",
       lieu: "Liévin",
-      periode: "Avr. – Juin 2026",
+      periode: "Avril à juin 2026",
       details: [
         "Ajout de fonctionnalités en PHP/Laravel : fiches espèces, actualités, réunions, événements, diaporamas, upload multi-photos",
         "Conception de 5 tables en base de données et des contrôleurs associés (architecture MVC)",
@@ -39,7 +39,7 @@ export const cv = {
     {
       diplome: "Baccalauréat technologique STI2D",
       structure: "Lycée Henri d'Arras, Liévin",
-      periode: "2021 – 2024",
+      periode: "2021 à 2024",
       details: "Spécialité SIN (Systèmes d'Information et Numérique)",
     },
   ],
@@ -57,7 +57,7 @@ export const cv = {
       lien: "",
     },
     {
-      nom: "Larsen — site de blog",
+      nom: "Larsen, site de blog",
       description:
         "Composants Blade réutilisables (header, footer, boutons), gestion des articles en PHP/Laravel avec système like/dislike, intégration de Tailwind CSS.",
       lien: "",
@@ -65,7 +65,7 @@ export const cv = {
     {
       nom: "CV éco-conçu",
       description:
-        "Ce site : Next.js en export statique, polices système, aucune image ni traceur.",
+        "Le site que vous lisez, fait avec Next.js en export statique pour le cours sur l'écologie et l'IT.",
       lien: "",
     },
   ],

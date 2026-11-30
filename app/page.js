@@ -41,7 +41,7 @@ export default function Page() {
             <article key={i} className="item">
               <div className="item-tete">
                 <h3>{e.poste}{e.structure && <> · <span>{e.structure}</span></>}</h3>
-                <p className="meta">{[e.periode, e.lieu].filter(Boolean).join(" — ")}</p>
+                <p className="meta">{[e.periode, e.lieu].filter(Boolean).join(" · ")}</p>
               </div>
               {e.details.length > 0 && <ul>{e.details.map((d, j) => <li key={j}>{d}</li>)}</ul>}
             </article>
@@ -107,8 +107,8 @@ export default function Page() {
 
       <footer>
         <p>
-          Site éco-conçu : export statique Next.js, polices système, aucune image téléchargée,
-          aucun traceur. Imprimable directement (Ctrl+P) — pas de PDF à télécharger.
+          Site éco-conçu avec Next.js en export statique. Il ne charge ni police, ni image, ni traceur.
+          Pour l'imprimer, Ctrl+P suffit.
         </p>
       </footer>
     </main>
