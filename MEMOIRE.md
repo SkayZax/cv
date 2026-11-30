@@ -1,25 +1,25 @@
-# CV éco-conçu avec Next.js — Mémoire
+# Mémoire : un CV éco-conçu avec Next.js
 
 ## 1. Intérêt de Next.js pour un site éco-responsable
 
-1. **Génération statique (SSG / `output: "export"`)** : les pages sont calculées une seule fois, au build. En production il n'y a aucun serveur applicatif qui tourne ni de rendu à chaque visite, seulement des fichiers servis depuis un cache ou un CDN.
-2. **React Server Components** : les composants s'exécutent côté build et n'envoient au navigateur que du HTML. Le code propre à la page (lecture des données, mise en forme) n'est jamais téléchargé par le visiteur.
-3. **Découpage automatique du code (code splitting)** : chaque route ne charge que le JavaScript dont elle a besoin. On ne paie pas, en poids de page, les fonctionnalités des autres pages.
-4. **Optimisations intégrées** : minification HTML/CSS/JS, `next/image` (formats AVIF/WebP, redimensionnement, lazy loading), `next/font` (auto-hébergement et sous-ensembles des polices). On obtient de bonnes pratiques sans outillage supplémentaire.
-5. **Hébergement sobre et gratuit** : un export statique se dépose sur n'importe quel hébergement mutualisé, sans base de données ni runtime Node, avec des besoins matériels minimes.
-6. **Prefetch et navigation client maîtrisés** : sur un site de plusieurs pages, `<Link>` évite de recharger toute la page à chaque clic. On peut aussi désactiver le prefetch quand il charge des pages qui ne seront pas visitées.
+1. La génération statique (`output: "export"`) calcule les pages une seule fois, au moment du build. En production, aucun serveur ne fait de rendu à chaque visite : l'hébergeur sert des fichiers déjà prêts, depuis un cache ou un CDN.
+2. Les React Server Components s'exécutent pendant le build et produisent du HTML. Le code qui lit les données et met en forme la page reste sur la machine de build, le visiteur ne le télécharge pas.
+3. Next.js découpe le JavaScript par route (code splitting). Une page ne charge que le code dont elle a besoin, et pas celui des autres pages.
+4. Plusieurs optimisations sont intégrées : minification du HTML, du CSS et du JS, `next/image` (AVIF/WebP, redimensionnement, chargement différé) et `next/font` (polices auto-hébergées et réduites aux caractères utilisés). On les obtient sans ajouter d'outil.
+5. Un export statique se dépose sur n'importe quel hébergement, même gratuit comme GitHub Pages, sans base de données ni serveur Node. Il demande très peu de ressources matérielles.
+6. Sur un site de plusieurs pages, `<Link>` change de page sans tout recharger. Le prefetch se désactive lien par lien quand il chargerait des pages que personne n'ouvrira.
 
-*Limite constatée (mesurée sur le site en ligne, gzip) : la page complète pèse ≈ 180 ko transférés, dont ≈ 175 ko de JavaScript (runtime React/Next.js), contre 4 ko pour le HTML et moins de 1 ko pour le CSS. Le contenu est lisible sans ce JavaScript, mais Next.js l'envoie même sur une page statique. Pour une seule page, du HTML pur serait bien plus léger. Ce coût est fixe et mis en cache par le navigateur.*
+Limite mesurée sur le site en ligne (gzip) : la page pèse environ 180 ko, dont 175 ko de JavaScript React/Next.js, alors que le HTML fait 4 ko et le CSS moins de 1 ko. Le contenu reste lisible sans ce JavaScript, mais Next.js l'envoie quand même sur une page statique. Pour un CV d'une seule page, du HTML écrit à la main serait bien plus léger. Le navigateur met au moins ce code en cache après la première visite.
 
 ## 2. Bonnes pratiques mises en œuvre sur ce CV
 
-1. **Export 100 % statique** : `output: "export"` dans `next.config.mjs`. Le site est un dossier `out/` de fichiers HTML/CSS, sans serveur.
-2. **Zéro JavaScript métier** : la page est un Server Component sans `"use client"`, sans état ni effet. Tout le contenu est dans le HTML.
-3. **Polices système** : `system-ui`, aucune police web téléchargée (0 requête, 0 octet).
-4. **Aucune image ni média** : la mise en page repose sur la typographie et le CSS. Pas de photo lourde, pas d'icônes en bibliothèque.
-5. **Une seule feuille CSS, courte** : pas de framework CSS ni de bibliothèque de composants.
-6. **Aucun service tiers** : ni analytics, ni traceur, ni CDN externe, ni bannière cookies. Moins de requêtes, et rien à consentir.
-7. **Thème sombre automatique** (`prefers-color-scheme`) : moins de consommation sur les écrans OLED et confort de lecture.
-8. **Feuille d'impression** (`@media print`) : le CV s'imprime ou s'exporte en PDF depuis le navigateur, en noir et blanc. Pas de PDF à héberger, pas d'encre de couleur gaspillée.
-9. **Accessibilité et sobriété** : HTML sémantique (`header`, `section`, `article`, `dl`), langue déclarée, focus visible, mise en page fluide sans dépendance responsive.
-10. **Contenu séparé du code** (`data/cv.js`) : une mise à jour ne touche qu'un fichier, ce qui prolonge la durée de vie du site sans refonte.
+1. Le site est un export statique : `npm run build` produit un dossier `out/` de fichiers HTML et CSS, publié sur GitHub Pages.
+2. La page est un Server Component, sans `"use client"`, sans état ni effet. Je n'ai écrit aucun JavaScript côté navigateur, tout le contenu est dans le HTML.
+3. Le texte utilise les polices du système (`system-ui`) : aucune police n'est téléchargée.
+4. La page n'a ni photo ni bibliothèque d'icônes. La mise en page tient avec la typographie et le CSS, et le favicon est un petit SVG écrit directement dans le HTML, ce qui évite une requête supplémentaire.
+5. Tout le style tient dans une seule feuille CSS d'environ 2 ko, sans framework ni bibliothèque de composants.
+6. Il n'y a ni outil de statistiques, ni traceur, ni CDN externe. Le site ne fait donc aucune requête vers un tiers et n'a pas besoin de bannière cookies.
+7. Le thème sombre suit le réglage du système (`prefers-color-scheme`). Il consomme moins sur les écrans OLED.
+8. Une feuille d'impression (`@media print`) met le CV en noir et blanc sur fond blanc. On l'imprime ou on l'enregistre en PDF depuis le navigateur, donc je n'ai pas de fichier PDF à héberger à côté.
+9. Le HTML est sémantique (`header`, `section`, `article`, `dl`), la langue est déclarée et le focus clavier est visible. La mise en page s'adapte du mobile à l'ordinateur avec une seule media query.
+10. Le contenu est séparé du code, dans `data/cv.js`. Pour mettre le CV à jour, je modifie ce fichier et le site se redéploie à chaque push.
