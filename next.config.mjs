@@ -11,6 +11,8 @@ const nextConfig = {
   images: { unoptimized: true },
   poweredByHeader: false,
   reactStrictMode: true,
+  // CSS écrit directement dans le HTML : plus de requête CSS qui bloque l'affichage.
+  experimental: { inlineCss: true },
 };
 
 export default nextConfig;

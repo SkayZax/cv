@@ -107,7 +107,7 @@ export default function Page() {
 
       <footer>
         <p>
-          Site éco-conçu avec Next.js en export statique. Il ne charge ni police, ni image, ni traceur.
+          Site éco-conçu avec Next.js en export statique. Il ne charge ni JavaScript, ni police, ni image, ni traceur.
           Pour l'imprimer, Ctrl+P suffit.
         </p>
       </footer>
