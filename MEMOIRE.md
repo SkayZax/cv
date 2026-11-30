@@ -9,7 +9,7 @@
 5. **Hébergement sobre et gratuit** : un export statique se dépose sur n'importe quel hébergement mutualisé, sans base de données ni runtime Node, avec des besoins matériels minimes.
 6. **Prefetch et navigation client maîtrisés** : sur un site de plusieurs pages, `<Link>` évite de recharger toute la page à chaque clic. On peut aussi désactiver le prefetch quand il charge des pages qui ne seront pas visitées.
 
-*Limite constatée : même sur une page statique, Next.js envoie son runtime React (≈ 100 ko compressés). Pour une seule page, du HTML pur serait plus léger. Ce coût reste fixe et se met en cache.*
+*Limite constatée (mesurée sur le site en ligne, gzip) : la page complète pèse ≈ 180 ko transférés, dont ≈ 175 ko de JavaScript (runtime React/Next.js), contre 4 ko pour le HTML et moins de 1 ko pour le CSS. Le contenu est lisible sans ce JavaScript, mais Next.js l'envoie même sur une page statique. Pour une seule page, du HTML pur serait bien plus léger. Ce coût est fixe et mis en cache par le navigateur.*
 
 ## 2. Bonnes pratiques mises en œuvre sur ce CV
 
