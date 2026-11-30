@@ -19,7 +19,7 @@ Limite mesurée sur le site en ligne (gzip) : la page pèse environ 180 ko, dont
 4. La page n'a ni photo ni bibliothèque d'icônes. La mise en page tient avec la typographie et le CSS, et le favicon est un petit SVG écrit directement dans le HTML, ce qui évite une requête supplémentaire.
 5. Tout le style tient dans une seule feuille CSS d'environ 2 ko, sans framework ni bibliothèque de composants.
 6. Il n'y a ni outil de statistiques, ni traceur, ni CDN externe. Le site ne fait donc aucune requête vers un tiers et n'a pas besoin de bannière cookies.
-7. Le thème sombre suit le réglage du système (`prefers-color-scheme`). Il consomme moins sur les écrans OLED.
-8. Une feuille d'impression (`@media print`) met le CV en noir et blanc sur fond blanc. On l'imprime ou on l'enregistre en PDF depuis le navigateur, donc je n'ai pas de fichier PDF à héberger à côté.
+7. Le CV est en noir sur fond blanc, sans dégradé ni couleur d'accent. L'écran et l'impression utilisent les mêmes couleurs, donc il n'y a pas de deuxième jeu de couleurs à maintenir.
+8. Une feuille d'impression (`@media print`) ajuste la taille du texte et évite de couper un bloc entre deux pages. On imprime ou on enregistre le CV en PDF depuis le navigateur, donc je n'ai pas de fichier PDF à héberger à côté.
 9. Le HTML est sémantique (`header`, `section`, `article`, `dl`), la langue est déclarée et le focus clavier est visible. La mise en page s'adapte du mobile à l'ordinateur avec une seule media query.
 10. Le contenu est séparé du code, dans `data/cv.js`. Pour mettre le CV à jour, je modifie ce fichier et le site se redéploie à chaque push.

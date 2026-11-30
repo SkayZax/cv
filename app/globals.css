@@ -1,22 +1,12 @@
 /* Une seule feuille de style, polices système (0 octet de police téléchargé). */
+/* Fond blanc et texte noir, quel que soit le thème du système. */
 :root {
-  --fond: #fbfaf7;
-  --texte: #1f2328;
-  --doux: #5b6168;
-  --trait: #e3e0d8;
-  --accent: #2f6b4f;
-  color-scheme: light dark;
-}
-
-/* Thème sombre : suit la préférence système, moins énergivore sur écrans OLED. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --fond: #16171a;
-    --texte: #e6e6e3;
-    --doux: #a2a6ab;
-    --trait: #2c2e33;
-    --accent: #7cc4a0;
-  }
+  --fond: #fff;
+  --texte: #000;
+  --doux: #444;
+  --trait: #ccc;
+  --accent: #000;
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
